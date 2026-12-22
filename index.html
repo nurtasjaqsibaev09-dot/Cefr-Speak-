@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cefr Speak · Türkçe Konuşma</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --dark: #111827;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --red-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+
+    .app { max-width: 480px; margin: 0 auto 48px; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .topbar h1 { margin: 0; font-size: 18px; font-weight: 800; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e5e7eb;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      border: 0;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mode-btn.active { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .card-head { display: flex; gap: 14px; align-items: center; }
+
+    .avatar-box {
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      border: 2.5px solid var(--red);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      background: #fff;
+    }
+    .avatar-box.blue { border-color: var(--blue); }
+    .avatar-box.amber { border-color: var(--amber); }
+    .avatar-tag {
+      position: absolute;
+      bottom: -9px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #fff;
+      background: var(--red);
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: .3px;
+    }
+    .avatar-box.blue .avatar-tag { background: var(--blue); }
+    .avatar-box.amber .avatar-tag { background: var(--amber-dark); }
+
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .kicker { font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+    .kicker.red { color: var(--red); }
+    .kicker.blue { color: var(--blue); }
+    .kicker.amber { color: var(--amber-dark); }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .title { margin: 0; font-size: 22px; line-height: 1.15; font-weight: 800; }
+    .desc { margin: 12px 0 14px; font-size: 14px; line-height: 1.45; color: #374151; }
+
+    .label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .5px; margin-bottom: 8px; }
+
+    .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .voice-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .voice-btn.active { background: var(--dark); border-color: var(--dark); color: #fff; }
+    .voice-name { font-size: 13px; font-weight: 800; line-height: 1.15; }
+    .voice-sub { font-size: 11px; opacity: .75; }
+
+    .start-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 16px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .start-btn.red { background: var(--red); }
+    .start-btn.red:active { background: var(--red-dark); }
+    .start-btn.blue { background: var(--blue); }
+    .start-btn.blue:active { background: var(--blue-dark); }
+    .start-btn.amber { background: var(--amber-dark); }
+    .start-btn.amber:active { background: #b45309; }
+
+    /* Session modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      padding: 18px 18px 28px;
+    }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn {
+      border: 0;
+      background: #f3f4f6;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #111827;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .timer-bar.urgent { background: var(--red); animation: pulse .7s infinite alternate; }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.015); } }
+
+    .question-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .q-meta { font-size: 11px; font-weight: 800; color: var(--blue); text-transform: uppercase; margin-bottom: 4px; }
+    .q-text { font-size: 15px; font-weight: 700; line-height: 1.45; }
+
+    textarea {
+      width: 100%;
+      min-height: 96px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      padding: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .row-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .sec-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sec-btn.recording { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+    .primary-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      background: var(--dark);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      background: #fafafa;
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .score-line { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .score-num { font-size: 24px; font-weight: 900; color: var(--blue); }
+    .diff-box { background: var(--green-bg); border: 1px solid #bbf7d0; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+    .err-box { background: var(--red-bg); border: 1px solid #fecaca; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
+    .small-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; color: #374151; }
+
+    .api-row { margin-top: 10px; }
+    .api-row input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <h1>Cefr Speak · Türkçe</h1>
+      <span class="pill">Konuşma AI</span>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" data-mode="daily" onclick="setMode('daily')">Günlük Konuşma</button>
+      <button class="mode-btn" data-mode="milliy" onclick="setMode('milliy')">Milliy Sertifikat</button>
+    </div>
+
+    <div id="cards"></div>
+
+    <div class="card">
+      <div class="label">GEMINI API KEY (ҚАЛАУЫҢЫЗША, НАҚТЫ AI БАҒАЛАУ ҮШІН)</div>
+      <div class="api-row">
+        <input id="apiKeyInput" type="password" placeholder="AIzaSy... (бос қалса, жергілікті бағалау істейді)" oninput="saveApiKey()" />
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="sheet">
+      <div class="sheet-top">
+        <div>
+          <div id="modalPersona" style="font-weight:900;font-size:17px;"></div>
+          <div id="modalSub" style="font-size:12px;color:var(--muted);"></div>
+        </div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+
+      <div class="timer-bar" id="timerBar">
+        <span id="timerLabel">Уақыт: —</span>
+        <span id="timerVal"></span>
+      </div>
+
+      <div class="question-box">
+        <div class="q-meta" id="qMeta"></div>
+        <div class="q-text" id="qText"></div>
+      </div>
+
+      <textarea id="answerInput" placeholder="Түрікше жауабыңызды жазыңыз немесе микрофонмен айтыңыз..."></textarea>
+
+      <div class="row-btns">
+        <button class="sec-btn" id="micBtn" onclick="toggleMic()">🎤 Konuş</button>
+        <button class="sec-btn" onclick="nextQuestion()">↻ Келесі сұрақ</button>
+        <button class="sec-btn" onclick="clearAnswer()">Тазалау</button>
+      </div>
+
+      <button class="primary-btn" id="evalBtn" onclick="evaluateAnswer()">Değerlendir →</button>
+
+      <div class="result-box" id="resultBox">
+        <div class="score-line">
+          <div>
+            <div class="small-lbl">Баға & CEFR</div>
+            <div id="cefrBadge" style="font-weight:800;font-size:14px;"></div>
+          </div>
+          <div class="score-num" id="scoreNum">0/100</div>
+        </div>
+        <div id="personaComment" style="font-size:14px;font-weight:700;margin-bottom:8px;"></div>
+        <div class="err-box">
+          <div class="small-lbl" style="color:var(--red-dark);">Қателер мен түзетулер (қазақша)</div>
+          <div id="errorsList" style="font-size:13px;line-height:1.45;"></div>
+        </div>
+        <div class="diff-box">
+          <div class="small-lbl" style="color:var(--green);">Жоғары балл беретін нұсқа (B2/C1)</div>
+          <div id="betterVersion" style="font-size:14px;font-weight:700;line-height:1.45;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const personas = [
+      {
+        id: 'strict',
+        color: 'red',
+        tag: 'CEFRBEK',
+        kicker: 'ҚАТАЛ СЫН · АЯУСЫЗ',
+        badge: '',
+        title: 'Qattiqqo\'l CEFRbek',
+        desc: 'Қатеңізді мүлде кешірмейді. Жұмсартусыз бетке айтады, грамматикадағы әлсіз жерді бірден табады.',
+        maleName: 'CEFRbek',
+        femaleName: 'CEFRhon',
+        timeLimit: null,
+        promptStyle: 'Sen çok sert, acımasız ve alaycı bir sınav komisyonu üyesisin. Hataları hiç yumuşatma, doğrudan yüzüne vur.'
+      },
+      {
+        id: 'demanding',
+        color: 'blue',
+        tag: 'TALAP',
+        kicker: 'ТАЛАПШЫЛ ҰСТАЗ',
+        badge: '★ B2/C1 ТАЛАП',
+        title: 'Talabchan CEFRbek',
+        desc: 'Жай сөзге риза болмайды. Байланыстырғыш сөздерді, кіріспе/қорытындыны және нақты дәлелді талап етеді.',
+        maleName: 'CEFRbek',
+        femaleName: 'CEFRhon',
+        timeLimit: null,
+        promptStyle: 'Sen çok talepkar bir Türkçe konuşma eğitmenisin. Basit cümleleri kabul etme; bağlaç, kanıt ve akademik/B2-C1 yapı iste.'
+      },
+      {
+        id: 'fast',
+        color: 'amber',
+        tag: 'TEZBEK',
+        kicker: 'УАҚЫТЫ ЖОҚ · ҚЫСПАҚ',
+        badge: '⚡ УАҚЫТСЫЗ / ТЕЗ',
+        title: 'Tezbek',
+        desc: 'Оның уақыты мүлде жоқ! Тез-тез жауап беруді талап етеді, ойлансаңыз тоқтатып, қысқа әрі нақты сөйлеуге мәжбүрлейді.',
+        maleName: 'Tezbek',
+        femaleName: 'Tezhon',
+        timeLimit: 18,
+        promptStyle: 'Sen hiç vakti olmayan, sabırsız bir sınavcısın. "Hızlı ol, vakit yok!" tonunda konuş, uzatmaları kes, anında net cevap iste.'
+      }
+    ];
+
+    const questions = {
+      daily: [
+        { meta: 'Günlük · Part 1', text: 'Bugün seni en çok yoran şey neydi ve bunu nasıl çözdün?' },
+        { meta: 'Günlük · Part 2', text: 'Şehirde yaşamak mı yoksa köyde yaşamak mı daha mantıklı? Neden?' },
+        { meta: 'Günlük · Part 3', text: 'Telefon bildirimleri odaklanmanı nasıl etkiliyor?' }
+      ],
+      milliy: [
+        { meta: 'Milliy Sertifikat · Part 1', text: 'Yurt dışında eğitim almanın avantajları ve dezavantajları nelerdir?' },
+        { meta: 'Milliy Sertifikat · Part 2', text: 'Toplu taşıma sıkışıklığını azaltmak için belediye ne yapmalı?' },
+        { meta: 'Milliy Sertifikat · Part 3', text: 'Yapay zeka dil öğreniminde öğretmenin yerini alabilir mi?' }
+      ]
+    };
+
+    const state = {
+      mode: 'daily',
+      voices: { strict: 'male', demanding: 'male', fast: 'male' },
+      activePersona: null,
+      qIndex: 0,
+      timerId: null,
+      timeLeft: 0,
+      recognition: null,
+      isRecording: false
+    };
+
+    function renderCards() {
+      const container = document.getElementById('cards');
+      container.innerHTML = personas.map(p => {
+        const v = state.voices[p.id];
+        const voiceLabel = v === 'male' ? p.maleName : p.femaleName;
+        return `
+          <div class="card">
+            <div class="card-head">
+              <div class="avatar-box ${p.color}">
+                <span style="font-size:28px;">${p.id === 'strict' ? '😠' : p.id === 'demanding' ? '🧐' : '⚡'}</span>
+                <span class="avatar-tag">${p.tag}</span>
+              </div>
+              <div style="flex:1;">
+                <div class="kicker-row">
+                  <span class="kicker ${p.color}">${p.kicker}</span>
+                  ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+                </div>
+                <h2 class="title">${p.title}</h2>
+              </div>
+            </div>
+            <p class="desc">${p.desc}</p>
+            <div class="label">ДАУЫС ТАҢДАҢЫЗ</div>
+            <div class="voice-grid">
+              <button class="voice-btn ${v === 'male' ? 'active' : ''}" onclick="setVoice('${p.id}','male')">
+                <span>🧑</span>
+                <div>
+                  <div class="voice-name">${p.maleName}</div>
+                  <div class="voice-sub">Ер дауыс</div>
+                </div>
+              </button>
+              <button class="voice-btn ${v === 'female' ? 'active' : ''}" onclick="setVoice('${p.id}','female')">
+                <span>👩</span>
+                <div>
+                  <div class="voice-name">${p.femaleName}</div>
+                  <div class="voice-sub">Әйел дауыс</div>
+                </div>
+              </button>
+            </div>
+            <button class="start-btn ${p.color}" onclick="openSession('${p.id}')">
+              ${voiceLabel} мен бастау →
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      state.qIndex = 0;
+      if (state.activePersona) loadQuestion();
+    }
+
+    function setVoice(personaId, voice) {
+      state.voices[personaId] = voice;
+      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
+      renderCards();
+    }
+
+    function openSession(personaId) {
+      const p = personas.find(x => x.id === personaId);
+      state.activePersona = p;
+      const voiceName = state.voices[p.id] === 'male' ? p.maleName : p.femaleName;
+      document.getElementById('modalPersona').textContent = `${p.title} (${voiceName})`;
+      document.getElementById('modalSub').textContent = p.timeLimit
+        ? `Уақыт шектеулі: ${p.timeLimit} сек — тез жауап бер!`
+        : 'Еркін уақыт — бірақ талап қатаң';
+      document.getElementById('resultBox').classList.remove('show');
+      document.getElementById('answerInput').value = '';
+      loadQuestion();
+      document.getElementById('modal').classList.add('open');
+      if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+    }
+
+    function closeModal() {
+      stopTimer();
+      stopMic();
+      document.getElementById('modal').classList.remove('open');
+    }
+
+    function loadQuestion() {
+      const list = questions[state.mode];
+      const q = list[state.qIndex % list.length];
+      document.getElementById('qMeta').textContent = q.meta;
+      document.getElementById('qText').textContent = q.text;
+      startTimer();
+    }
+
+    function nextQuestion() {
+      state.qIndex++;
+      document.getElementById('resultBox').classList.remove('show');
+      document.getElementById('answerInput').value = '';
+      loadQuestion();
+    }
+
+    function clearAnswer() {
+      document.getElementById('answerInput').value = '';
+    }
+
+    function startTimer() {
+      stopTimer();
+      const p = state.activePersona;
+      const bar = document.getElementById('timerBar');
+      const lbl = document.getElementById('timerLabel');
+      const val = document.getElementById('timerVal');
+      bar.classList.remove('urgent');
+
+      if (!p || !p.timeLimit) {
+        lbl.textContent = 'Режим: Уақыт шектеусіз';
+        val.textContent = '∞';
+        return;
+      }
+
+      state.timeLeft = p.timeLimit;
+      lbl.textContent = '⚡ Tezbek уақыты:';
+      val.textContent = `${state.timeLeft}s`;
+
+      state.timerId = setInterval(() => {
+        state.timeLeft--;
+        val.textContent = `${Math.max(0, state.timeLeft)}s`;
+        if (state.timeLeft <= 6) bar.classList.add('urgent');
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          val.textContent = 'БІТТІ!';
+          if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+          if (document.getElementById('answerInput').value.trim()) {
+            evaluateAnswer();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function toggleMic() {
+      if (state.isRecording) { stopMic(); return; }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert('Бұл браузерде дауыс тану жоқ, мәтінмен жазыңыз.');
+        return;
+      }
+      const rec = new SR();
+      rec.lang = 'tr-TR';
+      rec.interimResults = true;
+      const input = document.getElementById('answerInput');
+      const base = input.value ? input.value + ' ' : '';
+      rec.onresult = (e) => {
+        let t = '';
+        for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+        input.value = base + t;
+      };
+      rec.onend = () => stopMic();
+      rec.onerror = () => stopMic();
+      state.recognition = rec;
+      state.isRecording = true;
+      document.getElementById('micBtn').classList.add('recording');
+      document.getElementById('micBtn').textContent = '⏹ Тоқтат';
+      rec.start();
+    }
+
+    function stopMic() {
+      state.isRecording = false;
+      if (state.recognition) {
+        try { state.recognition.stop(); } catch (_) {}
+        state.recognition = null;
+      }
+      const btn = document.getElementById('micBtn');
+      if (btn) { btn.classList.remove('recording'); btn.textContent = '🎤 Konuş'; }
+    }
+
+    function saveApiKey() {
+      localStorage.setItem('gemini_key_cefr', document.getElementById('apiKeyInput').value.trim());
+    }
+
+    async function evaluateAnswer() {
+      stopTimer();
+      stopMic();
+      const text = document.getElementById('answerInput').value.trim();
+      if (!text) {
+        alert('Алдымен түрікше жауап жазыңыз немесе айтыңыз.');
+        return;
+      }
+      const p = state.activePersona;
+      const q = document.getElementById('qText').textContent;
+      const key = document.getElementById('apiKeyInput').value.trim();
+      const btn = document.getElementById('evalBtn');
+      btn.disabled = true;
+      btn.textContent = 'Бағаланып жатыр...';
+
+      let data;
+      if (key) {
+        try {
+          const prompt = `${p.promptStyle}
+Soru: "${q}"
+Öğrenci cevabı: "${text}"
+Sadece geçerli JSON döndür:
+{
+  "score": 0-100 arası sayı,
+  "cefr": "A2/B1/B2/C1",
+  "comment": "Kısa, karakterine uygun Türkçe yorum (maks 2 cümle)",
+  "errors_kk": "Қателер мен түзетулер қазақша (нақты және қысқа)",
+  "better_tr": "Жоғары балл беретін B2/C1 түрікше нұсқасы"
+}`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const json = await res.json();
+          const raw = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const clean = raw.replace(/```json|```/g, '').trim();
+          data = JSON.parse(clean);
+        } catch (_) {
+          data = localFallbackEval(text, p);
+        }
+      } else {
+        data = localFallbackEval(text, p);
+      }
+
+      document.getElementById('scoreNum').textContent = `${data.score}/100`;
+      document.getElementById('cefrBadge').textContent = `Деңгей: ${data.cefr}`;
+      document.getElementById('personaComment').textContent = data.comment;
+      document.getElementById('errorsList').textContent = data.errors_kk;
+      document.getElementById('betterVersion').textContent = data.better_tr;
+      document.getElementById('resultBox').classList.add('show');
+
+      btn.disabled = false;
+      btn.textContent = 'Değerlendir →';
+    }
+
+    function localFallbackEval(text, p) {
+      const words = text.trim().split(/\s+/).length;
+      const connectors = /\b(ancak|bununla birlikte|öte yandan|dolayısıyla|çünkü|oysa|sonuç olarak)\b/i.test(text);
+      let score = Math.min(88, 35 + words * 2 + (connectors ? 14 : 0));
+      if (p.id === 'fast' && state.timeLeft <= 0) score = Math.max(25, score - 20);
+      const cefr = score >= 78 ? 'C1' : score >= 62 ? 'B2' : score >= 45 ? 'B1' : 'A2';
+
+      const comments = {
+        strict: 'Cümlen çok sıradan ve savunmasız; sınavda bu seviye yetmez.',
+        demanding: connectors
+          ? 'Bağlaç kullanmışsın ama kanıtı ve akademik derinliği artırmalısın.'
+          : 'Bağlaç yok, gerekçelendirme zayıf. B2/C1 için yapı şart.',
+        fast: 'Çok yavaşsın! Süre doldu, net tezle hemen girmeliydin.'
+      };
+
+      const errors = [];
+      if (words < 12) errors.push('Жауап өте қысқа — ойды толық ашпағансыз.');
+      if (!connectors) errors.push('Түрікше байланыстырғыштар жоқ (ancak, dolayısıyla, öte yandan).');
+      if (!errors.length) errors.push('Құрылым дұрыс, бірақ лексиканы күрделендіруге болады.');
+
+      return {
+        score,
+        cefr,
+        comment: comments[p.id],
+        errors_kk: errors.join(' '),
+        better_tr: 'Her ne kadar farklı görüşler bulunsa da, bu konuyu somut örneklerle desteklemek ve sonuç cümlesinde net bir tutum almak sınavda çok daha yüksek puan getirir.'
+      };
+    }
+
+    document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_key_cefr') || '';
+    renderCards();
+  </script>
+</body>
+</html>
