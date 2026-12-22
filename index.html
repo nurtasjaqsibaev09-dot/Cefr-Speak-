@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="uz">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -22,6 +22,7 @@
       --green: #16a34a;
       --green-bg: #f0fdf4;
       --red-bg: #fef2f2;
+      --sub-bg: #0f172a;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -190,7 +191,7 @@
     .sheet {
       width: 100%;
       max-width: 520px;
-      max-height: 92vh;
+      max-height: 95vh;
       overflow-y: auto;
       background: #fff;
       border-radius: 24px 24px 0 0;
@@ -229,12 +230,102 @@
       padding: 14px;
       margin-bottom: 12px;
     }
-    .q-meta { font-size: 11px; font-weight: 800; color: var(--blue); text-transform: uppercase; margin-bottom: 4px; }
+    .q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .q-meta { font-size: 11px; font-weight: 800; color: var(--blue); text-transform: uppercase; }
+    .speak-q-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #111827;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .q-text { font-size: 15px; font-weight: 700; line-height: 1.45; }
+
+    /* Live Subtitle Bar */
+    .subtitle-box {
+      background: var(--sub-bg);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid #1e293b;
+    }
+    .sub-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .sub-tag.uz { background: #d97706; }
+    .sub-tag.tr { background: #16a34a; }
+    .sub-text {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+      min-height: 22px;
+    }
+    .sub-sub {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    /* Big mic area */
+    .mic-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 12px;
+      padding: 14px;
+      border-radius: 20px;
+      background: #f9fafb;
+      border: 1.5px dashed #d1d5db;
+    }
+    .big-mic-btn {
+      width: 104px;
+      height: 104px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--dark);
+      color: #fff;
+      font-size: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(17, 24, 39, 0.22);
+      transition: transform .15s ease, background .15s ease;
+    }
+    .big-mic-btn:active { transform: scale(0.95); }
+    .big-mic-btn.recording {
+      background: var(--red);
+      box-shadow: 0 0 0 10px rgba(239, 68, 68, 0.18);
+      animation: micPulse 1s infinite alternate;
+    }
+    @keyframes micPulse { from { transform: scale(1); } to { transform: scale(1.06); } }
+    .mic-status {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+    .mic-status.recording { color: var(--red); }
 
     textarea {
       width: 100%;
-      min-height: 96px;
+      min-height: 84px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
       padding: 12px;
@@ -244,7 +335,7 @@
       margin-bottom: 10px;
     }
 
-    .row-btns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .sec-btn {
       border: 1.5px solid var(--border);
       background: #fff;
@@ -254,7 +345,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .sec-btn.recording { background: var(--red-bg); border-color: var(--red); color: var(--red); }
 
     .primary-btn {
       width: 100%;
@@ -282,6 +372,17 @@
     .diff-box { background: var(--green-bg); border: 1px solid #bbf7d0; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
     .err-box { background: var(--red-bg); border: 1px solid #fecaca; border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
     .small-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; color: #374151; }
+    .listen-btn {
+      margin-top: 8px;
+      border: 1px solid #86efac;
+      background: #fff;
+      color: var(--green);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     .api-row { margin-top: 10px; }
     .api-row input {
@@ -291,13 +392,21 @@
       border: 1px solid var(--border);
       font-size: 12px;
     }
+    .voice-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="topbar">
       <h1>Cefr Speak · Türkçe</h1>
-      <span class="pill">Konuşma AI</span>
+      <span class="pill">TR Audio + UZ Sub</span>
     </div>
 
     <div class="mode-switch">
@@ -308,9 +417,13 @@
     <div id="cards"></div>
 
     <div class="card">
-      <div class="label">GEMINI API KEY (ҚАЛАУЫҢЫЗША, НАҚТЫ AI БАҒАЛАУ ҮШІН)</div>
+      <div class="label">OVOZ VA API SOZLAMALARI</div>
+      <div class="voice-toggle-row">
+        <span>Savol TR → Tushuntirma UZ → Namuna TR (ovoz)</span>
+        <input type="checkbox" id="ttsToggle" checked onchange="saveSettings()" />
+      </div>
       <div class="api-row">
-        <input id="apiKeyInput" type="password" placeholder="AIzaSy... (бос қалса, жергілікті бағалау істейді)" oninput="saveApiKey()" />
+        <input id="apiKeyInput" type="password" placeholder="Gemini API Key (AIzaSy... — bo'sh qolsa, lokal baholash)" oninput="saveSettings()" />
       </div>
     </div>
   </div>
@@ -331,16 +444,29 @@
       </div>
 
       <div class="question-box">
-        <div class="q-meta" id="qMeta"></div>
+        <div class="q-head">
+          <div class="q-meta" id="qMeta"></div>
+          <button class="speak-q-btn" onclick="playQuestionFlow()">🔊 TR + UZ</button>
+        </div>
         <div class="q-text" id="qText"></div>
       </div>
 
-      <textarea id="answerInput" placeholder="Түрікше жауабыңызды жазыңыз немесе микрофонмен айтыңыз..."></textarea>
+      <div class="subtitle-box" id="subtitleBox">
+        <span class="sub-tag" id="subTag">SUBTITR · TR</span>
+        <div class="sub-text" id="subText">Savol tayyorlanmoqda...</div>
+        <div class="sub-sub" id="subUz"></div>
+      </div>
+
+      <div class="mic-zone">
+        <button class="big-mic-btn" id="bigMicBtn" onclick="toggleMic()" aria-label="Микрофон">🎤</button>
+        <div class="mic-status" id="micStatus">Katta mikrofonni bosib, turkcha gapiring</div>
+      </div>
+
+      <textarea id="answerInput" placeholder="Ovozda aytgan turkcha javobingiz shu yerda chiqadi..."></textarea>
 
       <div class="row-btns">
-        <button class="sec-btn" id="micBtn" onclick="toggleMic()">🎤 Konuş</button>
-        <button class="sec-btn" onclick="nextQuestion()">↻ Келесі сұрақ</button>
-        <button class="sec-btn" onclick="clearAnswer()">Тазалау</button>
+        <button class="sec-btn" onclick="randomQuestion()">🎲 Tasodifiy savol</button>
+        <button class="sec-btn" onclick="clearAnswer()">Tozalash</button>
       </div>
 
       <button class="primary-btn" id="evalBtn" onclick="evaluateAnswer()">Değerlendir →</button>
@@ -348,19 +474,20 @@
       <div class="result-box" id="resultBox">
         <div class="score-line">
           <div>
-            <div class="small-lbl">Баға & CEFR</div>
+            <div class="small-lbl">Baho va CEFR</div>
             <div id="cefrBadge" style="font-weight:800;font-size:14px;"></div>
           </div>
           <div class="score-num" id="scoreNum">0/100</div>
         </div>
         <div id="personaComment" style="font-size:14px;font-weight:700;margin-bottom:8px;"></div>
         <div class="err-box">
-          <div class="small-lbl" style="color:var(--red-dark);">Қателер мен түзетулер (қазақша)</div>
+          <div class="small-lbl" style="color:var(--red-dark);">Түсіндірме және қателер (O'zbekcha)</div>
           <div id="errorsList" style="font-size:13px;line-height:1.45;"></div>
         </div>
         <div class="diff-box">
-          <div class="small-lbl" style="color:var(--green);">Жоғары балл беретін нұсқа (B2/C1)</div>
+          <div class="small-lbl" style="color:var(--green);">Жоғары балл беретін мысал (Türkçe · B2/C1)</div>
           <div id="betterVersion" style="font-size:14px;font-weight:700;line-height:1.45;"></div>
+          <button class="listen-btn" onclick="playFeedbackFlow()">🔊 UZ tushuntirma + TR namuna</button>
         </div>
       </div>
     </div>
@@ -375,53 +502,106 @@
         id: 'strict',
         color: 'red',
         tag: 'CEFRBEK',
-        kicker: 'ҚАТАЛ СЫН · АЯУСЫЗ',
+        kicker: 'QATTIQ TANQID · SHAFQATSIZ',
         badge: '',
-        title: 'Qattiqqo\'l CEFRbek',
-        desc: 'Қатеңізді мүлде кешірмейді. Жұмсартусыз бетке айтады, грамматикадағы әлсіз жерді бірден табады.',
+        title: 'Qattiqqo'l CEFRbek',
+        desc: 'Сұрақты түрікше береді, түсіндірмені өзбекше айтады, мысалды түрікше оқып, астына субтитр шығарады.',
         maleName: 'CEFRbek',
         femaleName: 'CEFRhon',
         timeLimit: null,
+        pitchMale: 0.78,
+        pitchFemale: 1.18,
+        rate: 1.05,
         promptStyle: 'Sen çok sert, acımasız ve alaycı bir sınav komisyonu üyesisin. Hataları hiç yumuşatma, doğrudan yüzüne vur.'
       },
       {
         id: 'demanding',
         color: 'blue',
         tag: 'TALAP',
-        kicker: 'ТАЛАПШЫЛ ҰСТАЗ',
-        badge: '★ B2/C1 ТАЛАП',
+        kicker: 'TALABCHAN USTOZ',
+        badge: '★ B2/C1 TALAB',
         title: 'Talabchan CEFRbek',
-        desc: 'Жай сөзге риза болмайды. Байланыстырғыш сөздерді, кіріспе/қорытындыны және нақты дәлелді талап етеді.',
+        desc: 'Grammatika va bog'lovchilarni talab qiladi. Tushuntirma o'zbekcha, namuna turkcha, subtitr yonma-yon yuradi.',
         maleName: 'CEFRbek',
         femaleName: 'CEFRhon',
         timeLimit: null,
+        pitchMale: 0.95,
+        pitchFemale: 1.25,
+        rate: 1.0,
         promptStyle: 'Sen çok talepkar bir Türkçe konuşma eğitmenisin. Basit cümleleri kabul etme; bağlaç, kanıt ve akademik/B2-C1 yapı iste.'
       },
       {
         id: 'fast',
         color: 'amber',
         tag: 'TEZBEK',
-        kicker: 'УАҚЫТЫ ЖОҚ · ҚЫСПАҚ',
-        badge: '⚡ УАҚЫТСЫЗ / ТЕЗ',
+        kicker: 'VAQTI YO'Q · BOSIM',
+        badge: '⚡ VAQTSIZ / TEZ',
         title: 'Tezbek',
-        desc: 'Оның уақыты мүлде жоқ! Тез-тез жауап беруді талап етеді, ойлансаңыз тоқтатып, қысқа әрі нақты сөйлеуге мәжбүрлейді.',
+        desc: 'Vaqti yo'q! Savol turkcha, tushuntirma o'zbekcha, namuna turkcha — hammasi subtitr bilan tez beriladi.',
         maleName: 'Tezbek',
         femaleName: 'Tezhon',
         timeLimit: 18,
+        pitchMale: 1.12,
+        pitchFemale: 1.38,
+        rate: 1.32,
         promptStyle: 'Sen hiç vakti olmayan, sabırsız bir sınavcısın. "Hızlı ol, vakit yok!" tonunda konuş, uzatmaları kes, anında net cevap iste.'
       }
     ];
 
     const questions = {
       daily: [
-        { meta: 'Günlük · Part 1', text: 'Bugün seni en çok yoran şey neydi ve bunu nasıl çözdün?' },
-        { meta: 'Günlük · Part 2', text: 'Şehirde yaşamak mı yoksa köyde yaşamak mı daha mantıklı? Neden?' },
-        { meta: 'Günlük · Part 3', text: 'Telefon bildirimleri odaklanmanı nasıl etkiliyor?' }
+        {
+          meta: 'Günlük · Part 1',
+          tr: 'Bugün seni en çok yoran şey neydi ve bunu nasıl çözdün?',
+          uz: 'Bugun seni eng ko'p charchatgan narsa nima bo'ldi va uni qanday hal qilding?'
+        },
+        {
+          meta: 'Günlük · Part 2',
+          tr: 'Şehirde yaşamak mı yoksa köyde yaşamak mı daha mantıklı? Neden?',
+          uz: 'Shaharda yashashmi yoki qishloqda yashashmi mantiqliroq? Nima uchun?'
+        },
+        {
+          meta: 'Günlük · Part 3',
+          tr: 'Telefon bildirimleri odaklanmanı nasıl etkiliyor?',
+          uz: 'Telefon bildirishnomalari diqqatingni jamlashingga qanday ta'sir qilyapti?'
+        },
+        {
+          meta: 'Günlük · Random',
+          tr: 'Sabah erken kalktığında ilk aklına gelen şey ne oluyor?',
+          uz: 'Ertalab barvaqt turganingda xayolingga birinchi keladigan narsa nima?'
+        },
+        {
+          meta: 'Günlük · Random',
+          tr: 'Arkadaşınla tartışsan ilk adımı kim atmalı?',
+          uz: 'Do'sting bilan tortishib qolsang, birinchi qadamni kim tashlashi kerak?'
+        }
       ],
       milliy: [
-        { meta: 'Milliy Sertifikat · Part 1', text: 'Yurt dışında eğitim almanın avantajları ve dezavantajları nelerdir?' },
-        { meta: 'Milliy Sertifikat · Part 2', text: 'Toplu taşıma sıkışıklığını azaltmak için belediye ne yapmalı?' },
-        { meta: 'Milliy Sertifikat · Part 3', text: 'Yapay zeka dil öğreniminde öğretmenin yerini alabilir mi?' }
+        {
+          meta: 'Milliy Sertifikat · Part 1',
+          tr: 'Yurt dışında eğitim almanın avantajları ve dezavantajları nelerdir?',
+          uz: 'Xorijda ta'lim olishning afzalliklari va kamchiliklari nimalardan iborat?'
+        },
+        {
+          meta: 'Milliy Sertifikat · Part 2',
+          tr: 'Toplu taşıma sıkışıklığını azaltmak için belediye ne yapmalı?',
+          uz: 'Jamoat transportidagi tirbandlikni kamaytirish uchun hokimlik nima qilishi kerak?'
+        },
+        {
+          meta: 'Milliy Sertifikat · Part 3',
+          tr: 'Yapay zeka dil öğreniminde öğretmenin yerini alabilir mi?',
+          uz: 'Sun'iy intellekt til o'rganishda o'qituvchining o'rnini bosa oladimi?'
+        },
+        {
+          meta: 'Milliy Sertifikat · Part 2',
+          tr: 'Gençlerin okumaya olan ilgisini artırmak için neler yapılabilir?',
+          uz: 'Yoshlarning kitob o'qishga qiziqishini oshirish uchun nimalar qilish mumkin?'
+        },
+        {
+          meta: 'Milliy Sertifikat · Part 3',
+          tr: 'Sosyal medya toplumun birliğini güçlendiriyor mu, yoksa zayıflatıyor mu?',
+          uz: 'Ijtimoiy tarmoqlar jamiyat birdamligini kuchaytiryaptimi yoki zaiflashtiryaptimi?'
+        }
       ]
     };
 
@@ -429,11 +609,16 @@
       mode: 'daily',
       voices: { strict: 'male', demanding: 'male', fast: 'male' },
       activePersona: null,
+      activeQuestion: null,
       qIndex: 0,
       timerId: null,
       timeLeft: 0,
       recognition: null,
-      isRecording: false
+      isRecording: false,
+      lastComment: '',
+      lastErrorsUz: '',
+      lastBetterTr: '',
+      speechQueue: []
     };
 
     function renderCards() {
@@ -457,25 +642,25 @@
               </div>
             </div>
             <p class="desc">${p.desc}</p>
-            <div class="label">ДАУЫС ТАҢДАҢЫЗ</div>
+            <div class="label">OVOZNI TANLANG</div>
             <div class="voice-grid">
               <button class="voice-btn ${v === 'male' ? 'active' : ''}" onclick="setVoice('${p.id}','male')">
                 <span>🧑</span>
                 <div>
                   <div class="voice-name">${p.maleName}</div>
-                  <div class="voice-sub">Ер дауыс</div>
+                  <div class="voice-sub">Erkak ovoz</div>
                 </div>
               </button>
               <button class="voice-btn ${v === 'female' ? 'active' : ''}" onclick="setVoice('${p.id}','female')">
                 <span>👩</span>
                 <div>
                   <div class="voice-name">${p.femaleName}</div>
-                  <div class="voice-sub">Әйел дауыс</div>
+                  <div class="voice-sub">Ayol ovoz</div>
                 </div>
               </button>
             </div>
             <button class="start-btn ${p.color}" onclick="openSession('${p.id}')">
-              ${voiceLabel} мен бастау →
+              ${voiceLabel} bilan boshlash →
             </button>
           </div>
         `;
@@ -485,8 +670,7 @@
     function setMode(mode) {
       state.mode = mode;
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-      state.qIndex = 0;
-      if (state.activePersona) loadQuestion();
+      if (state.activePersona) randomQuestion();
     }
 
     function setVoice(personaId, voice) {
@@ -495,40 +679,131 @@
       renderCards();
     }
 
+    function pickRandomIndex(length, current) {
+      if (length <= 1) return 0;
+      let next = Math.floor(Math.random() * length);
+      if (next === current) next = (next + 1) % length;
+      return next;
+    }
+
     function openSession(personaId) {
       const p = personas.find(x => x.id === personaId);
       state.activePersona = p;
       const voiceName = state.voices[p.id] === 'male' ? p.maleName : p.femaleName;
       document.getElementById('modalPersona').textContent = `${p.title} (${voiceName})`;
       document.getElementById('modalSub').textContent = p.timeLimit
-        ? `Уақыт шектеулі: ${p.timeLimit} сек — тез жауап бер!`
-        : 'Еркін уақыт — бірақ талап қатаң';
+        ? `Vaqt cheklangan: ${p.timeLimit} sek — tez javob ber!`
+        : 'Erkin vaqt — talab qat'iy';
       document.getElementById('resultBox').classList.remove('show');
       document.getElementById('answerInput').value = '';
-      loadQuestion();
       document.getElementById('modal').classList.add('open');
       if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+      randomQuestion();
     }
 
     function closeModal() {
       stopTimer();
       stopMic();
+      stopSpeechQueue();
       document.getElementById('modal').classList.remove('open');
     }
 
-    function loadQuestion() {
-      const list = questions[state.mode];
-      const q = list[state.qIndex % list.length];
-      document.getElementById('qMeta').textContent = q.meta;
-      document.getElementById('qText').textContent = q.text;
-      startTimer();
+    function setSubtitle(tagClass, tagLabel, mainText, subText = '') {
+      const tag = document.getElementById('subTag');
+      tag.className = `sub-tag ${tagClass}`;
+      tag.textContent = tagLabel;
+      document.getElementById('subText').textContent = mainText;
+      document.getElementById('subUz').textContent = subText;
     }
 
-    function nextQuestion() {
-      state.qIndex++;
+    function stopSpeechQueue() {
+      state.speechQueue = [];
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+
+    function speakSequence(items) {
+      stopSpeechQueue();
+      state.speechQueue = [...items];
+      const runNext = () => {
+        const item = state.speechQueue.shift();
+        if (!item) return;
+        setSubtitle(item.tagClass, item.tagLabel, item.text, item.sub || '');
+
+        if (!document.getElementById('ttsToggle').checked || !window.speechSynthesis) {
+          setTimeout(runNext, 1200);
+          return;
+        }
+        const utter = new SpeechSynthesisUtterance(item.text);
+        utter.lang = item.lang;
+        const p = state.activePersona;
+        if (p) {
+          const isMale = state.voices[p.id] === 'male';
+          utter.pitch = isMale ? p.pitchMale : p.pitchFemale;
+          utter.rate = item.rate || p.rate;
+        }
+        const voices = window.speechSynthesis.getVoices();
+        const prefix = item.lang.slice(0, 2).toLowerCase();
+        const match = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+        if (match) utter.voice = match;
+        utter.onend = () => runNext();
+        utter.onerror = () => runNext();
+        window.speechSynthesis.speak(utter);
+      };
+      runNext();
+    }
+
+    function loadQuestion(autoSpeak = true) {
+      const list = questions[state.mode];
+      const q = list[state.qIndex % list.length];
+      state.activeQuestion = q;
+      document.getElementById('qMeta').textContent = q.meta;
+      document.getElementById('qText').textContent = q.tr;
+      startTimer();
+      if (autoSpeak) {
+        playQuestionFlow();
+      } else {
+        setSubtitle('tr', 'SAVOL · TÜRKÇE', q.tr, `O'zbekcha: ${q.uz}`);
+      }
+    }
+
+    function playQuestionFlow() {
+      const q = state.activeQuestion;
+      if (!q) return;
+      speakSequence([
+        { tagClass: 'tr', tagLabel: 'SAVOL · TÜRKÇE', lang: 'tr-TR', text: q.tr, sub: `O'zbekcha: ${q.uz}` },
+        { tagClass: 'uz', tagLabel: 'TUSHUNTIRMA · O'ZBEKCHA', lang: 'uz-UZ', text: `Savolning ma'nosi: ${q.uz}`, sub: `Türkçe: ${q.tr}` }
+      ]);
+    }
+
+    function playFeedbackFlow() {
+      const items = [];
+      if (state.lastErrorsUz) {
+        items.push({
+          tagClass: 'uz',
+          tagLabel: 'XATOLAR · O'ZBEKCHA',
+          lang: 'uz-UZ',
+          text: state.lastErrorsUz,
+          sub: state.lastComment
+        });
+      }
+      if (state.lastBetterTr) {
+        items.push({
+          tagClass: 'tr',
+          tagLabel: 'NAMUNA · TÜRKÇE (B2/C1)',
+          lang: 'tr-TR',
+          text: state.lastBetterTr,
+          sub: 'Yuqori ball olish uchun namuna'
+        });
+      }
+      if (items.length) speakSequence(items);
+    }
+
+    function randomQuestion() {
+      const list = questions[state.mode];
+      state.qIndex = pickRandomIndex(list.length, state.qIndex);
       document.getElementById('resultBox').classList.remove('show');
       document.getElementById('answerInput').value = '';
-      loadQuestion();
+      loadQuestion(true);
     }
 
     function clearAnswer() {
@@ -544,13 +819,13 @@
       bar.classList.remove('urgent');
 
       if (!p || !p.timeLimit) {
-        lbl.textContent = 'Режим: Уақыт шектеусіз';
+        lbl.textContent = 'Rejim: Vaqt cheklovsiz';
         val.textContent = '∞';
         return;
       }
 
       state.timeLeft = p.timeLimit;
-      lbl.textContent = '⚡ Tezbek уақыты:';
+      lbl.textContent = '⚡ Tezbek vaqti:';
       val.textContent = `${state.timeLeft}s`;
 
       state.timerId = setInterval(() => {
@@ -559,8 +834,9 @@
         if (state.timeLeft <= 6) bar.classList.add('urgent');
         if (state.timeLeft <= 0) {
           stopTimer();
-          val.textContent = 'БІТТІ!';
+          val.textContent = 'TUGADI!';
           if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+          setSubtitle('uz', 'VAQT TUGADI', 'Vaqt tugadi! Tezroq javob bering.', 'Süre bitti! Hemen cevap ver!');
           if (document.getElementById('answerInput').value.trim()) {
             evaluateAnswer();
           }
@@ -579,9 +855,10 @@
       if (state.isRecording) { stopMic(); return; }
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        alert('Бұл браузерде дауыс тану жоқ, мәтінмен жазыңыз.');
+        alert('Bu brauzerda ovoz tanish yo'q, matn bilan yozing.');
         return;
       }
+      stopSpeechQueue();
       const rec = new SR();
       rec.lang = 'tr-TR';
       rec.interimResults = true;
@@ -591,13 +868,17 @@
         let t = '';
         for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
         input.value = base + t;
+        setSubtitle('tr', 'SIZNING JAVOBINGIZ · TR', t, 'Mikrofon yozib olyapti...');
       };
       rec.onend = () => stopMic();
       rec.onerror = () => stopMic();
       state.recognition = rec;
       state.isRecording = true;
-      document.getElementById('micBtn').classList.add('recording');
-      document.getElementById('micBtn').textContent = '⏹ Тоқтат';
+      document.getElementById('bigMicBtn').classList.add('recording');
+      document.getElementById('bigMicBtn').textContent = '⏹';
+      const st = document.getElementById('micStatus');
+      st.classList.add('recording');
+      st.textContent = 'Eshityapman... Turkcha gapiring!';
       rec.start();
     }
 
@@ -607,12 +888,18 @@
         try { state.recognition.stop(); } catch (_) {}
         state.recognition = null;
       }
-      const btn = document.getElementById('micBtn');
-      if (btn) { btn.classList.remove('recording'); btn.textContent = '🎤 Konuş'; }
+      const btn = document.getElementById('bigMicBtn');
+      if (btn) { btn.classList.remove('recording'); btn.textContent = '🎤'; }
+      const st = document.getElementById('micStatus');
+      if (st) {
+        st.classList.remove('recording');
+        st.textContent = 'Katta mikrofonni bosib, turkcha gapiring';
+      }
     }
 
-    function saveApiKey() {
+    function saveSettings() {
       localStorage.setItem('gemini_key_cefr', document.getElementById('apiKeyInput').value.trim());
+      localStorage.setItem('tts_enabled_cefr', document.getElementById('ttsToggle').checked ? '1' : '0');
     }
 
     async function evaluateAnswer() {
@@ -620,15 +907,15 @@
       stopMic();
       const text = document.getElementById('answerInput').value.trim();
       if (!text) {
-        alert('Алдымен түрікше жауап жазыңыз немесе айтыңыз.');
+        alert('Avval mikrofon bilan turkcha gapiring yoki yozing.');
         return;
       }
       const p = state.activePersona;
-      const q = document.getElementById('qText').textContent;
+      const q = state.activeQuestion ? state.activeQuestion.tr : document.getElementById('qText').textContent;
       const key = document.getElementById('apiKeyInput').value.trim();
       const btn = document.getElementById('evalBtn');
       btn.disabled = true;
-      btn.textContent = 'Бағаланып жатыр...';
+      btn.textContent = 'Baholanmoqda...';
 
       let data;
       if (key) {
@@ -636,13 +923,13 @@
           const prompt = `${p.promptStyle}
 Soru: "${q}"
 Öğrenci cevabı: "${text}"
-Sadece geçerli JSON döndür:
+Faqat yaroqli JSON qaytaring:
 {
   "score": 0-100 arası sayı,
   "cefr": "A2/B1/B2/C1",
-  "comment": "Kısa, karakterine uygun Türkçe yorum (maks 2 cümle)",
-  "errors_kk": "Қателер мен түзетулер қазақша (нақты және қысқа)",
-  "better_tr": "Жоғары балл беретін B2/C1 түрікше нұсқасы"
+  "comment": "Qisqa turkcha fikr (maks 2 jumla)",
+  "errors_uz": "Xatolar va tushuntirma o'zbek tilida (aniq va qisqa)",
+  "better_tr": "Yuqori ball beradigan B2/C1 turkcha namuna"
 }`;
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
@@ -660,12 +947,18 @@ Sadece geçerli JSON döndür:
         data = localFallbackEval(text, p);
       }
 
+      state.lastComment = data.comment;
+      state.lastErrorsUz = data.errors_uz;
+      state.lastBetterTr = data.better_tr;
+
       document.getElementById('scoreNum').textContent = `${data.score}/100`;
-      document.getElementById('cefrBadge').textContent = `Деңгей: ${data.cefr}`;
+      document.getElementById('cefrBadge').textContent = `Daraja: ${data.cefr}`;
       document.getElementById('personaComment').textContent = data.comment;
-      document.getElementById('errorsList').textContent = data.errors_kk;
+      document.getElementById('errorsList').textContent = data.errors_uz;
       document.getElementById('betterVersion').textContent = data.better_tr;
       document.getElementById('resultBox').classList.add('show');
+
+      playFeedbackFlow();
 
       btn.disabled = false;
       btn.textContent = 'Değerlendir →';
@@ -673,7 +966,7 @@ Sadece geçerli JSON döndür:
 
     function localFallbackEval(text, p) {
       const words = text.trim().split(/\s+/).length;
-      const connectors = /\b(ancak|bununla birlikte|öte yandan|dolayısıyla|çünkü|oysa|sonuç olarak)\b/i.test(text);
+      const connectors = /(ancak|bununla birlikte|öte yandan|dolayısıyla|çünkü|oysa|sonuç olarak)/i.test(text);
       let score = Math.min(88, 35 + words * 2 + (connectors ? 14 : 0));
       if (p.id === 'fast' && state.timeLeft <= 0) score = Math.max(25, score - 20);
       const cefr = score >= 78 ? 'C1' : score >= 62 ? 'B2' : score >= 45 ? 'B1' : 'A2';
@@ -687,20 +980,22 @@ Sadece geçerli JSON döndür:
       };
 
       const errors = [];
-      if (words < 12) errors.push('Жауап өте қысқа — ойды толық ашпағансыз.');
-      if (!connectors) errors.push('Түрікше байланыстырғыштар жоқ (ancak, dolayısıyla, öte yandan).');
-      if (!errors.length) errors.push('Құрылым дұрыс, бірақ лексиканы күрделендіруге болады.');
+      if (words < 12) errors.push('Javob juda qisqa — fikrni to'liq ochib bermadingiz.');
+      if (!connectors) errors.push('Turkcha bog'lovchilar yetishmayapti (ancak, dolayısıyla, öte yandan).');
+      if (!errors.length) errors.push('Tuzilma yaxshi, lekin leksikani murakkablashtirish kerak.');
 
       return {
         score,
         cefr,
         comment: comments[p.id],
-        errors_kk: errors.join(' '),
+        errors_uz: errors.join(' '),
         better_tr: 'Her ne kadar farklı görüşler bulunsa da, bu konuyu somut örneklerle desteklemek ve sonuç cümlesinde net bir tutum almak sınavda çok daha yüksek puan getirir.'
       };
     }
 
     document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_key_cefr') || '';
+    const savedTts = localStorage.getItem('tts_enabled_cefr');
+    if (savedTts !== null) document.getElementById('ttsToggle').checked = savedTts === '1';
     renderCards();
   </script>
 </body>
